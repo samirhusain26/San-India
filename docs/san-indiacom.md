@@ -1,6 +1,6 @@
 # San India HTML Code
 
-This file contains the full HTML code of the website as retrieved from [san-indiacom.html](file:///Users/samirhusain/Personal/code_projects/San-India/san-indiacom.html).
+This file contains the full HTML code of the website as retrieved from [index.html](file:///Users/samirhusain/Personal/code_projects/San-India/index.html).
 
 ```html
 <!DOCTYPE html>
@@ -85,6 +85,10 @@ This file contains the full HTML code of the website as retrieved from [san-indi
 
         .section-padding {
             padding: 120px 0;
+        }
+
+        section {
+            scroll-margin-top: 80px;
         }
 
         .section-bg {
@@ -244,6 +248,10 @@ This file contains the full HTML code of the website as retrieved from [san-indi
             padding: 8px 18px;
             font-size: 13.5px;
             border-radius: 6px;
+        }
+
+        .nav-mobile-cta {
+            display: none;
         }
 
         @media (max-width: 1100px) {
@@ -1454,6 +1462,12 @@ This file contains the full HTML code of the website as retrieved from [san-indi
         }
 
         @media (max-width: 768px) {
+            .nav-mobile-cta {
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-top: 12px;
+            }
             .nav-cta {
                 display: none;
             }
@@ -1562,6 +1576,7 @@ This file contains the full HTML code of the website as retrieved from [san-indi
                     <a href="#cpa-firms">CPA Partners</a>
                     <a href="#security">Security</a>
                     <a href="#pricing">Pricing</a>
+                    <a href="#contact" class="btn btn-primary nav-mobile-cta">Schedule Call</a>
                 </nav>
                 
                 <div class="nav-cta">
@@ -2454,8 +2469,8 @@ This file contains the full HTML code of the website as retrieved from [san-indi
             </div>
         </div>
     <script>
-        // Sticky Header scroll styling
-        window.addEventListener('scroll', function() {
+        // Sticky Header scroll styling & Scroll Spy active section highlighting
+        function updateScrollEffects() {
             const header = document.getElementById('main-header');
             if (window.scrollY > 50) {
                 header.classList.add('scrolled');
@@ -2463,90 +2478,43 @@ This file contains the full HTML code of the website as retrieved from [san-indi
                 header.classList.remove('scrolled');
             }
             
-            // Only update active links based on scroll if home view is active
-            const hash = window.location.hash || '#home';
-            const homeHashes = ['#home', '#about', '#services', '#pricing', '#contact'];
-            if (!homeHashes.includes(hash)) {
-                return;
-            }
-            
-            const sections = document.querySelectorAll('#view-home section');
+            // Scroll Spy
             const navLinks = document.querySelectorAll('nav > a');
+            // Select all sections that correspond to navigation items
+            const sections = document.querySelectorAll('#home, #about, #services, #industries, #cpa-firms, #security, #pricing');
             
             let currentSec = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (window.scrollY >= sectionTop - 120) {
-                    currentSec = section.getAttribute('id');
-                }
-            });
-            
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                const href = link.getAttribute('href');
-                if (href === `#${currentSec}` || (href === '#home' && currentSec === 'home')) {
-                    link.classList.add('active');
-                }
-            });
-        });
+            // scrollPos triggers slightly early using header offset (80px + margin offset)
+            const scrollPos = window.scrollY + 160;
 
-        // Client-side Router for SPA subpages
-        function router() {
-            const hash = window.location.hash || '#home';
-            
-            // Map subview IDs
-            const views = {
-                '#home': 'view-home',
-                '#about': 'view-home',
-                '#services': 'view-home',
-                '#pricing': 'view-home',
-                '#contact': 'view-home',
-                '#cpa-firms': 'view-cpa-firms',
-                '#security': 'view-security',
-                '#industries': 'view-industries'
-            };
-            
-            const activeViewId = views[hash] || 'view-home';
-            
-            // Toggle view visibility
-            document.querySelectorAll('.spa-view').forEach(view => {
-                if (view.id === activeViewId) {
-                    view.style.display = 'block';
-                } else {
-                    view.style.display = 'none';
-                }
-            });
-            
-            // Update active state in nav links
-            document.querySelectorAll('nav a').forEach(link => {
-                link.classList.remove('active');
-                const href = link.getAttribute('href');
-                if (href === hash || (hash === '#home' && href === '#home')) {
-                    link.classList.add('active');
-                }
-            });
-            
-            // Scroll control
-            if (activeViewId === 'view-home') {
-                if (hash !== '#home') {
-                    const target = document.querySelector(hash);
-                    if (target) {
-                        // Wait a tick for rendering display:block if switching view
-                        setTimeout(() => {
-                            target.scrollIntoView({ behavior: 'smooth' });
-                        }, 50);
-                        return;
+            // Check if we are at the bottom of the page
+            if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
+                currentSec = 'pricing';
+            } else {
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollPos >= sectionTop) {
+                        currentSec = section.getAttribute('id');
                     }
-                }
+                });
             }
             
-            // For main views, reset scroll position to top
-            window.scrollTo({ top: 0, behavior: 'instant' });
+            if (currentSec) {
+                navLinks.forEach(link => {
+                    if (link.classList.contains('nav-mobile-cta')) return;
+                    
+                    link.classList.remove('active');
+                    const href = link.getAttribute('href');
+                    if (href === `#${currentSec}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
         }
-        
-        window.addEventListener('hashchange', router);
-        // Run router immediately on load
-        router();
+
+        window.addEventListener('scroll', updateScrollEffects);
+        window.addEventListener('DOMContentLoaded', updateScrollEffects);
+        window.addEventListener('load', updateScrollEffects);
 
         // Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');

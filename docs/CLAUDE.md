@@ -8,7 +8,7 @@ San India is an overnight bookkeeping and back-office outsourcing company based 
 
 - **Website:** https://san-india.com — WordPress site using the Onum theme
 - **Problem:** ~80% of the site is unmodified theme template content (fake team, fake testimonials, SEO/PPC service pages that don't match the actual business). Only the homepage has real content.
-- **Key file:** `san-india-business-structure.md` contains the full business audit, competitive analysis, marketing plan, and phased to-do list.
+- **Key file:** `docs/san-india-business-structure.md` contains the full business audit, competitive analysis, marketing plan, and phased to-do list.
 
 ## Actual Services
 
@@ -26,10 +26,10 @@ San India is an overnight bookkeeping and back-office outsourcing company based 
 ## Stack
 
 - HTML5, Vanilla CSS, Vanilla JavaScript
-- Custom high-performance, single-page application (`san-indiacom.html`)
+- Custom high-performance, single-page application (`index.html`)
 
 ## What Claude Should Know
 
 - The business structure MD file is the source of truth for strategy and structure.
-- The website is located in `san-indiacom.html` and should be edited directly for any layout or content changes.
-- When asked about the business, reference `san-india-business-structure.md` rather than making assumptions.
+- The website is located in `index.html` and should be edited directly for any layout or content changes.
+- When asked about the business, reference `docs/san-india-business-structure.md` rather than making assumptions.
