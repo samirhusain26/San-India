@@ -92,6 +92,28 @@
             border-bottom: 1px solid var(--border-color);
         }
 
+        .section-header {
+            margin-bottom: 56px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-header .badge-accent + h2 {
+            margin-top: 12px;
+        }
+
+        .section-header p {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 720px;
+            line-height: 1.6;
+        }
+
         .text-gradient {
             background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
             -webkit-background-clip: text;
@@ -816,15 +838,13 @@
             letter-spacing: 0.5px;
         }
 
-        /* Testimonials */
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            margin-top: 48px;
+        /* ROI Section & Grid */
+        .roi-section {
+            margin-top: 80px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 80px;
         }
 
-        /* ROI Grid */
         .roi-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -834,43 +854,126 @@
             margin: 0 auto 40px auto;
         }
 
-        .testimonial-card {
+        .roi-card {
             background: var(--bg-base);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 36px;
-            box-shadow: var(--shadow-card);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow-subtle);
+            position: relative;
             transition: var(--transition-smooth);
         }
 
-        .testimonial-card:hover {
-            border-color: var(--color-accent);
-            transform: translateY(-2px);
+        .roi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
         }
 
-        .testimonial-content {
-            font-size: 14.5px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-            line-height: 1.6;
+        .roi-card.popular {
+            border: 2px solid var(--color-accent);
+            box-shadow: var(--shadow-card);
         }
 
-        .testimonial-client {
-            border-top: 1px solid var(--border-color);
-            padding-top: 16px;
+        .roi-card.popular:hover {
+            box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.15), 0 1px 10px rgba(79, 70, 229, 0.05);
         }
 
-        .client-name {
-            font-family: var(--font-head);
+        .roi-card h4 {
+            font-size: 20px;
             font-weight: 700;
-            font-size: 14px;
+            margin-bottom: 8px;
             color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .client-industry {
-            font-size: 12px;
+        .roi-card h4 .dot {
+            display: inline-flex;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .roi-card h4 .dot.red {
+            background-color: #EF4444;
+        }
+
+        .roi-card h4 .dot.green {
+            background-color: var(--color-emerald);
+        }
+
+        .roi-cost {
+            font-family: var(--font-head);
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .roi-cost.red {
+            color: #EF4444;
+        }
+
+        .roi-cost.accent {
+            color: var(--color-accent);
+        }
+
+        .roi-cost span {
+            font-size: 14px;
+            font-weight: 500;
             color: var(--text-gray);
-            margin-top: 2px;
+            font-family: var(--font-body);
+        }
+
+        .roi-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 30px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .roi-features li {
+            font-size: 13.5px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .roi-features li svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .roi-features li svg.red {
+            fill: #EF4444;
+        }
+
+        .roi-features li svg.green {
+            fill: var(--color-emerald);
+        }
+
+        .roi-summary-block {
+            background: var(--bg-offset);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 960px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .roi-summary-block p {
+            font-family: var(--font-head);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-primary);
         }
 
         /* Contact & Scheduler Section */
@@ -1317,8 +1420,8 @@
             .menu-toggle.active span:nth-child(3) {
                 transform: translateY(-7px) rotate(-45deg);
             }
-            h2 {
-                font-size: 32px;
+            h2, .section-header h2 {
+                font-size: 30px;
             }
             h3 {
                 font-size: 22px;
@@ -1333,8 +1436,7 @@
             .section-padding {
                 padding: 60px 0;
             }
-            .pricing-grid,
-            .testimonials-grid {
+            .pricing-grid {
                 grid-template-columns: 1fr;
             }
             .range-labels span:not(:first-child):not(:last-child) {
@@ -1348,6 +1450,14 @@
             }
             .roi-grid {
                 grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .roi-card {
+                padding: 28px 20px;
+            }
+            .roi-cost {
+                font-size: 28px;
+                margin-bottom: 20px;
             }
             .steps-timeline::before {
                 left: 20px;
@@ -2042,112 +2152,78 @@
             </div>
             
             <!-- Cost vs. Value ROI Calculator Section -->
-            <div class="roi-section" style="margin-top: 80px; border-top: 1px solid var(--border-color); padding-top: 80px;">
-                <div class="section-header" style="margin-bottom: 48px;">
+            <div class="roi-section">
+                <div class="section-header">
                     <span class="badge-accent">Cost Comparison</span>
-                    <h3 style="font-size: 32px; margin-top: 12px; margin-bottom: 16px; letter-spacing: -0.5px;">In-House U.S. Hire vs. San India Outsourcing</h3>
-                    <p style="font-size: 15px; max-width: 680px; margin: 0 auto;">In the midst of a historic U.S. accountant shortage, building domestic capacity is slower and more expensive than ever. See how the numbers compare side by side.</p>
+                    <h2>In-House U.S. Hire vs. San India Outsourcing</h2>
+                    <p>In the midst of a historic U.S. accountant shortage, building domestic capacity is slower and more expensive than ever. See how the numbers compare side by side.</p>
                 </div>
                 
                 <div class="roi-grid">
                     <!-- US Hire Column -->
-                    <div class="roi-card" style="background: var(--bg-base); border: 1px solid var(--border-color); border-radius: 8px; padding: 40px; box-shadow: var(--shadow-subtle);">
-                        <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--color-primary); display: flex; align-items: center; gap: 10px;">
-                            <span style="display: inline-flex; width: 8px; height: 8px; background: #EF4444; border-radius: 50%;"></span>
+                    <div class="roi-card">
+                        <h4>
+                            <span class="dot red"></span>
                             U.S. In-House Hire
                         </h4>
-                        <div class="roi-cost" style="font-family: var(--font-head); font-size: 36px; font-weight: 800; color: #EF4444; margin-bottom: 24px;">
-                            $4,000 - $6,000<span style="font-size: 14px; font-weight: 500; color: var(--text-gray); font-family: var(--font-body);"> / month</span>
+                        <div class="roi-cost red">
+                            $4,000 - $6,000<span> / month</span>
                         </div>
-                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 30px; border-top: 1px solid var(--border-color); padding-top: 20px;">
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: #EF4444; flex-shrink: 0; margin-top: 3px;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        <ul class="roi-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" class="red"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                                 <span><strong>High Base Salary:</strong> $48,000 - $72,000 annual payroll burden.</span>
                             </li>
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: #EF4444; flex-shrink: 0; margin-top: 3px;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                            <li>
+                                <svg viewBox="0 0 24 24" class="red"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                                 <span><strong>Employment Overhead:</strong> Additional 20-30% for benefits, payroll taxes, healthcare, and office space.</span>
                             </li>
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: #EF4444; flex-shrink: 0; margin-top: 3px;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                            <li>
+                                <svg viewBox="0 0 24 24" class="red"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                                 <span><strong>Hiring Obstacles:</strong> The U.S. accounting shortage makes finding qualified local professionals slow and highly competitive.</span>
                             </li>
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: #EF4444; flex-shrink: 0; margin-top: 3px;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                            <li>
+                                <svg viewBox="0 0 24 24" class="red"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                                 <span><strong>Single Point of Failure:</strong> Operational disruption if your sole bookkeeper falls ill, takes leave, or resigns.</span>
                             </li>
                         </ul>
                     </div>
                     
                     <!-- San India Column -->
-                    <div class="roi-card" style="background: var(--bg-base); border: 1px solid var(--color-accent); border-radius: 8px; padding: 40px; box-shadow: var(--shadow-card); position: relative;">
-                        <div style="position: absolute; top: -14px; right: 24px; background: var(--color-accent); color: #FFFFFF; font-family: var(--font-head); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 5px 12px; border-radius: 30px; letter-spacing: 0.5px;">60% - 75% Savings</div>
-                        <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--color-primary); display: flex; align-items: center; gap: 10px;">
-                            <span style="display: inline-flex; width: 8px; height: 8px; background: var(--color-emerald); border-radius: 50%;"></span>
+                    <div class="roi-card popular">
+                        <div class="popular-badge">60% - 75% Savings</div>
+                        <h4>
+                            <span class="dot green"></span>
                             San India Outsourcing
                         </h4>
-                        <div class="roi-cost" style="font-family: var(--font-head); font-size: 36px; font-weight: 800; color: var(--color-accent); margin-bottom: 24px;">
-                            Custom Pricing<span style="font-size: 14px; font-weight: 500; color: var(--text-gray); font-family: var(--font-body);"> / based on volume</span>
+                        <div class="roi-cost accent">
+                            Custom Pricing<span> / based on volume</span>
                         </div>
-                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 30px; border-top: 1px solid var(--border-color); padding-top: 20px;">
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: var(--color-emerald); flex-shrink: 0; margin-top: 3px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        <ul class="roi-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" class="green"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                                 <span><strong>Transaction-Based Tiers:</strong> Pay only for your actual volume (Basic, Standard, or Premium).</span>
                             </li>
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: var(--color-emerald); flex-shrink: 0; margin-top: 3px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <li>
+                                <svg viewBox="0 0 24 24" class="green"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                                 <span><strong>Zero Employment Overhead:</strong> No local benefits, office space lease, payroll taxes, or software licenses to fund.</span>
                             </li>
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: var(--color-emerald); flex-shrink: 0; margin-top: 3px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <li>
+                                <svg viewBox="0 0 24 24" class="green"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                                 <span><strong>Continuous Team Availability:</strong> Backed by a full analyst team in Ujjain under Sanjay & Aijaz, avoiding single-point-of-failure issues.</span>
                             </li>
-                            <li style="font-size: 13.5px; display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted);">
-                                <svg viewBox="0 0 24 24" width="16" height="16" style="fill: var(--color-emerald); flex-shrink: 0; margin-top: 3px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            <li>
+                                <svg viewBox="0 0 24 24" class="green"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                                 <span><strong>Time Zone Arbitrage:</strong> While your local operations close, our team runs your reconciliations through the night.</span>
                             </li>
                         </ul>
                     </div>
                 </div>
                 
-                <div class="roi-summary-block" style="background: var(--bg-offset); border: 1px solid var(--border-color); border-radius: 8px; padding: 24px; max-width: 960px; margin: 0 auto; text-align: center;">
-                    <p style="font-family: var(--font-head); font-size: 18px; font-weight: 700; color: var(--color-primary);">
+                <div class="roi-summary-block">
+                    <p>
                         🚀 <span class="text-gradient">Get a full bookkeeping team for less than the cost of one part-time U.S. hire.</span>
                     </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Client Testimonials Section -->
-    <section class="testimonials-section section-padding">
-        <div class="container">
-            <div class="section-header">
-                <h2>Client Testimonials</h2>
-                <p>Read experiences from actual businesses outsourcing back-office workloads to San India.</p>
-            </div>
-            
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <p class="testimonial-content">“San India handles all our daily reconciliations overnight. We wake up to perfectly balanced books every single morning. It has allowed us to accelerate our month-end closings dramatically.”</p>
-                    <div class="testimonial-client">
-                        <div class="client-name">Sarah M.</div>
-                        <div class="client-industry">E-commerce Retailer</div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-content">“Working with Sanjay and Aijaz has resolved our accounting talent shortage. They do high-quality payroll processing and standard bookkeeping support. Highly recommended partners.”</p>
-                    <div class="testimonial-client">
-                        <div class="client-name">Michael K.</div>
-                        <div class="client-industry">CPA Firm Partner</div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-content">“Reliable, secure, and cost-effective. Their overnight back-office processing keeps our overhead low while ensuring our CRM entries and databases are accurate before morning.”</p>
-                    <div class="testimonial-client">
-                        <div class="client-name">David L.</div>
-                        <div class="client-industry">Logistics Group Owner</div>
-                    </div>
                 </div>
             </div>
         </div>
