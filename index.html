@@ -824,6 +824,16 @@
             margin-top: 48px;
         }
 
+        /* ROI Grid */
+        .roi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            text-align: left;
+            max-width: 960px;
+            margin: 0 auto 40px auto;
+        }
+
         .testimonial-card {
             background: var(--bg-base);
             border: 1px solid var(--border-color);
@@ -1270,30 +1280,74 @@
             .nav-cta {
                 display: none;
             }
-            nav {
-                display: none;
+            nav, .nav {
+                display: flex;
                 position: absolute;
                 top: 80px;
                 left: 0;
-                width: 100%;
+                right: 0;
                 background: var(--bg-base);
                 border-bottom: 1px solid var(--border-color);
                 flex-direction: column;
-                padding: 24px;
+                padding: 0 24px;
                 gap: 20px;
                 align-items: flex-start;
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                visibility: hidden;
+                transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s;
+                box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
             }
-            nav.open {
-                display: flex;
+            nav.open, .nav.open {
+                max-height: 450px;
+                opacity: 1;
+                visibility: visible;
+                padding: 24px;
             }
             .menu-toggle {
                 display: flex;
+            }
+            .menu-toggle.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+            h2 {
+                font-size: 32px;
+            }
+            h3 {
+                font-size: 22px;
+            }
+            .hero {
+                padding-top: 120px;
+                padding-bottom: 60px;
             }
             .hero-text h1 {
                 font-size: 38px;
             }
             .section-padding {
-                padding: 80px 0;
+                padding: 60px 0;
+            }
+            .pricing-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .range-labels span:not(:first-child):not(:last-child) {
+                display: none;
+            }
+            .time-slots {
+                grid-template-columns: 1fr;
+            }
+            .time-slots.show {
+                max-height: 200px;
+            }
+            .roi-grid {
+                grid-template-columns: 1fr;
             }
             .steps-timeline::before {
                 left: 20px;
@@ -1995,7 +2049,7 @@
                     <p style="font-size: 15px; max-width: 680px; margin: 0 auto;">In the midst of a historic U.S. accountant shortage, building domestic capacity is slower and more expensive than ever. See how the numbers compare side by side.</p>
                 </div>
                 
-                <div class="roi-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: left; max-width: 960px; margin: 0 auto 40px auto;">
+                <div class="roi-grid">
                     <!-- US Hire Column -->
                     <div class="roi-card" style="background: var(--bg-base); border: 1px solid var(--border-color); border-radius: 8px; padding: 40px; box-shadow: var(--shadow-subtle);">
                         <h4 style="font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--color-primary); display: flex; align-items: center; gap: 10px;">
