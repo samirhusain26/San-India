@@ -468,6 +468,11 @@
             margin-top: 48px;
         }
 
+        .security-cards-grid {
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 56px;
+        }
+
         .service-card {
             background: var(--bg-base);
             border: 1px solid var(--border-color);
@@ -555,25 +560,8 @@
 
 
         /* How We Work Section */
-        .steps-timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .steps-timeline::before {
-            content: '';
-            position: absolute;
-            left: 27px;
-            top: 30px;
-            bottom: 30px;
-            width: 2px;
-            background: linear-gradient(180deg, var(--color-accent) 0%, var(--border-color) 100%);
-        }
-
         .step-item {
             position: relative;
-            padding-left: 80px;
             margin-bottom: 40px;
         }
 
@@ -582,11 +570,8 @@
         }
 
         .step-number {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 56px;
-            height: 56px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             background: var(--bg-base);
             border: 2px solid var(--border-color);
@@ -595,10 +580,11 @@
             justify-content: center;
             font-family: var(--font-head);
             font-weight: 800;
-            font-size: 18px;
+            font-size: 16px;
             color: var(--color-primary);
             z-index: 2;
             transition: var(--transition-smooth);
+            margin-bottom: 12px;
         }
 
         .step-item:hover .step-number {
@@ -621,7 +607,6 @@
         .step-item:hover .step-card {
             box-shadow: var(--shadow-hover);
             border-color: var(--color-accent);
-            transform: translateX(8px);
         }
 
         .step-card h3 {
@@ -908,9 +893,10 @@
 
         .roi-cost {
             font-family: var(--font-head);
-            font-size: 36px;
+            font-size: 32px;
             font-weight: 800;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
+            line-height: 1.2;
         }
 
         .roi-cost.red {
@@ -1066,16 +1052,110 @@
             font-weight: 500;
         }
 
-        /* Booking Widget Calendar */
+        /* Booking CTA Card */
         .scheduler-card {
             background: var(--bg-base);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 12px;
+            padding: 48px 32px;
             box-shadow: var(--shadow-card);
             width: 100%;
-            height: 700px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .scheduler-card h3 {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .scheduler-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 360px;
+        }
+
+        .btn-schedule {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: var(--font-head);
+            background: var(--color-accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-schedule:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+        }
+
+        /* Cal Modal Overlay */
+        .cal-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .cal-modal-overlay.active {
+            display: flex;
+        }
+
+        .cal-modal {
+            background: var(--bg-base);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 720px;
+            height: 85vh;
+            max-height: 700px;
             overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .cal-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition-smooth);
+        }
+
+        .cal-modal-close:hover {
+            background: var(--bg-offset);
+            border-color: var(--color-primary);
+        }
+
+        .cal-modal-body {
+            width: 100%;
+            height: 100%;
         }
 
         /* Footer */
@@ -1319,12 +1399,6 @@
                 font-size: 28px;
                 margin-bottom: 20px;
             }
-            .steps-timeline::before {
-                left: 20px;
-            }
-            .step-item {
-                padding-left: 56px;
-            }
             .step-number {
                 width: 40px;
                 height: 40px;
@@ -1346,23 +1420,30 @@
             filter: drop-shadow(0 15px 30px rgba(79, 70, 229, 0.08));
         }
 
-        /* Overnight Model Section Grid & Sticky Container */
+        /* Overnight Model Section - Centered Animation with Steps Around */
         .overnight-model-grid {
+            position: relative;
             display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 60px;
-            align-items: start;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 32px 60px;
+            align-items: center;
             margin-top: 48px;
         }
 
         .overnight-visual {
-            position: sticky;
-            top: 120px;
-            z-index: 10;
+            grid-column: 1 / -1;
+            grid-row: 1 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 0;
         }
 
         .sticky-visual-container {
             width: 100%;
+            max-width: 380px;
             background: rgba(255, 255, 255, 0.6);
             border: 1px solid var(--border-color);
             border-radius: 16px;
@@ -1374,8 +1455,9 @@
             align-items: center;
             justify-content: center;
             transition: var(--transition-smooth);
+            pointer-events: auto;
         }
-        
+
         .sticky-visual-container:hover {
             border-color: rgba(79, 70, 229, 0.3);
             box-shadow: var(--shadow-hover);
@@ -1383,9 +1465,53 @@
 
         .sticky-visual-container dotlottie-player {
             width: 100%;
-            max-width: 420px;
+            max-width: 320px;
             height: auto;
             aspect-ratio: 1.1;
+        }
+
+        .steps-around {
+            display: contents;
+        }
+
+        .steps-around .step-item {
+            position: relative;
+            z-index: 1;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .steps-around .step-item:nth-child(1) {
+            grid-column: 1;
+            grid-row: 1;
+            justify-self: end;
+        }
+
+        .steps-around .step-item:nth-child(2) {
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: start;
+        }
+
+        .steps-around .step-item:nth-child(3) {
+            grid-column: 1;
+            grid-row: 2;
+            justify-self: end;
+        }
+
+        .steps-around .step-item:nth-child(4) {
+            grid-column: 2;
+            grid-row: 2;
+            justify-self: start;
+        }
+
+        .steps-around .step-item .step-number {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .steps-around .step-card {
+            max-width: 280px;
         }
 
         /* CPA Section Split Grid & Visual Frame */
@@ -1439,16 +1565,31 @@
         @media (max-width: 1024px) {
             .overnight-model-grid {
                 grid-template-columns: 1fr;
-                gap: 40px;
+                grid-template-rows: auto;
+                gap: 24px;
             }
             .overnight-visual {
-                position: relative;
-                top: 0;
-                order: -1;
+                grid-column: 1;
+                grid-row: 1;
+                margin-bottom: 16px;
             }
             .sticky-visual-container {
-                max-width: 480px;
+                max-width: 300px;
                 margin: 0 auto;
+            }
+            .steps-around {
+                display: contents;
+            }
+            .steps-around .step-item {
+                grid-column: 1 !important;
+                justify-self: stretch !important;
+            }
+            .steps-around .step-item:nth-child(1) { grid-row: 2; }
+            .steps-around .step-item:nth-child(2) { grid-row: 3; }
+            .steps-around .step-item:nth-child(3) { grid-row: 4; }
+            .steps-around .step-item:nth-child(4) { grid-row: 5; }
+            .steps-around .step-card {
+                max-width: 100%;
             }
             .cpa-grid-container {
                 grid-template-columns: 1fr;
@@ -1894,8 +2035,8 @@
                 <h2>Data Security Hub</h2>
                 <p>Your financial data is protected by industry-leading security practices. We enforce strict data policies, local file containment, and secure cloud access controls to ensure safety and confidentiality.</p>
             </div>
-            
-            <div class="services-grid" style="margin-top: 48px; margin-bottom: 56px;">
+
+            <div class="services-grid security-cards-grid">
                 <div class="service-card">
                     <div class="service-card-header">
                         <div class="service-icon-box">
@@ -1963,41 +2104,37 @@
                         <dotlottie-player src="Office illustration.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>
                     </div>
                 </div>
-                
-                <div class="steps-timeline">
-                    <!-- Step 1 -->
+
+                <div class="steps-around">
                     <div class="step-item">
                         <div class="step-number">01</div>
                         <div class="step-card">
                             <h3>Secure Onboarding</h3>
-                            <p>We work with you to establish secure system access. We connect securely to your QuickBooks or Xero accounts without saving data locally. Complete configurations and assign protocols.</p>
+                            <p>We establish secure access to your QuickBooks or Xero accounts without storing data locally.</p>
                         </div>
                     </div>
-                    
-                    <!-- Step 2 -->
+
                     <div class="step-item">
                         <div class="step-number">02</div>
                         <div class="step-card">
-                            <h3>Task Assignment (5:00 PM US time)</h3>
-                            <p>Before closing your office for the evening, upload the day's receipts, invoices, timesheets, or assign specific back-office tasks through our secure document portal.</p>
+                            <h3>Task Assignment (5 PM)</h3>
+                            <p>Upload the day's receipts, invoices, and timesheets before closing your office for the evening.</p>
                         </div>
                     </div>
-                    
-                    <!-- Step 3 -->
+
                     <div class="step-item">
                         <div class="step-number">03</div>
                         <div class="step-card">
                             <h3>Overnight Execution</h3>
-                            <p>While you rest, our team of qualified accountants and data professionals in Ujjain, India works through the night reconciling feeds, balancing ledgers, and processing data.</p>
+                            <p>Our team in Ujjain works through the night reconciling, balancing ledgers, and processing data.</p>
                         </div>
                     </div>
-                    
-                    <!-- Step 4 -->
+
                     <div class="step-item">
                         <div class="step-number">04</div>
                         <div class="step-card">
-                            <h3>Morning Delivery (9:00 AM US time)</h3>
-                            <p>Wake up to perfectly reconciled accounts, updated dashboard reports, and zero backlogs. Access feedback updates and enjoy balanced business operations.</p>
+                            <h3>Morning Delivery (9 AM)</h3>
+                            <p>Wake up to perfectly reconciled accounts, updated reports, and zero backlogs.</p>
                         </div>
                     </div>
                 </div>
@@ -2252,23 +2389,27 @@
                     </div>
                 </div>
                 
-                <!-- Cal inline embed code begins -->
-                <div class="scheduler-card" id="home-scheduler-card">
-                    <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-30min"></div>
-                    <script type="text/javascript">
-                      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-                      Cal("init", "30min", {origin:"https://app.cal.com"});
-                    
-                      Cal.ns["30min"]("inline", {
-                        elementOrSelector:"#my-cal-inline-30min",
-                        config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
-                        calLink: "san-india/30min",
-                      });
-                    
-                      Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
-                    </script>
+                <div class="scheduler-card">
+                    <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--color-accent);">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <h3>Book a Discovery Call</h3>
+                    <p>Choose a time that works for you. We will walk through your needs and provide a custom quote.</p>
+                    <button class="btn-schedule" id="open-cal-modal" data-cal-link="san-india/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Schedule 30-Min Call
+                    </button>
                 </div>
-                <!-- Cal inline embed code ends -->
+
+                <!-- Cal element-click embed code -->
+                <script type="text/javascript">
+                  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+                  Cal("init", "30min", {origin:"https://app.cal.com"});
+                  Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+                </script>
             </div>
         </div>
     </section>
