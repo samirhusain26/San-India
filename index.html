@@ -1324,9 +1324,141 @@
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
+            .overnight-model-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                gap: 24px;
+            }
+            .overnight-visual {
+                grid-column: 1;
+                grid-row: 1;
+                margin-bottom: 16px;
+            }
+            .sticky-visual-container {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .steps-around {
+                display: contents;
+            }
+            .steps-around .step-item {
+                grid-column: 1 !important;
+                justify-self: stretch !important;
+            }
+            .steps-around .step-item:nth-child(1) { grid-row: 2; }
+            .steps-around .step-item:nth-child(2) { grid-row: 3; }
+            .steps-around .step-item:nth-child(3) { grid-row: 4; }
+            .steps-around .step-item:nth-child(4) { grid-row: 5; }
+            .steps-around .step-card {
+                max-width: 100%;
+            }
+            .cpa-grid-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .cpa-visual {
+                order: -1;
+            }
+            .cpa-visual-container {
+                max-width: 480px;
+                margin: 0 auto;
+            }
+            .services-grid-3, .services-grid-2 {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+            .trust-deck {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .trust-column {
+                gap: 20px;
+            }
+            .trust-visual {
+                order: -1;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
         }
 
         @media (max-width: 768px) {
+            /* 1. Hide Non-Essential Visual Bloat */
+            .hero-visual,
+            .trust-visual,
+            .overnight-visual,
+            .cpa-visual {
+                display: none !important;
+            }
+
+            /* 2. Spacing & Grid Gap Scaling */
+            .section-padding {
+                padding: 40px 0 !important;
+            }
+            
+            /* Gaps in all single-column grids (like .services-grid, .contact-grid) reduced to 24px */
+            .services-grid,
+            .services-grid-3,
+            .services-grid-2,
+            .contact-grid,
+            .about-grid,
+            .roi-grid,
+            .trust-deck,
+            .faq-grid,
+            .hero-content,
+            .footer-grid,
+            .overnight-model-grid,
+            .cpa-grid-container {
+                gap: 24px !important;
+            }
+
+            /* 3. Typography Scaling */
+            .hero-text h1 {
+                font-size: 36px !important;
+                line-height: 1.15 !important;
+            }
+            h2,
+            .section-header h2,
+            .about-info h2,
+            .contact-info h2,
+            .faq-info h2,
+            .pricing-slider-container h3,
+            .services-tier-title {
+                font-size: 28px !important;
+                line-height: 1.25 !important;
+            }
+            h3 {
+                font-size: 22px !important;
+            }
+
+            /* 4. Fix "Overnight Model" Grid/Flex Stack */
+            .overnight-model-grid {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            .steps-around {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            .steps-around .step-item,
+            .steps-around .step-item:nth-child(1),
+            .steps-around .step-item:nth-child(2),
+            .steps-around .step-item:nth-child(3),
+            .steps-around .step-item:nth-child(4) {
+                grid-column: auto !important;
+                grid-row: auto !important;
+                justify-self: auto !important;
+                align-self: auto !important;
+                margin-bottom: 0 !important;
+            }
+            .steps-around .step-card {
+                max-width: 100% !important;
+            }
+
+            /* 5. Navigation & Hamburger Menu Refinements */
             .nav-mobile-cta {
                 display: block;
                 width: 100%;
@@ -1345,7 +1477,7 @@
                 background: var(--bg-base);
                 border-bottom: 1px solid var(--border-color);
                 flex-direction: column;
-                padding: 0 24px;
+                padding: 0 24px !important;
                 gap: 20px;
                 align-items: flex-start;
                 max-height: 0;
@@ -1359,7 +1491,13 @@
                 max-height: 450px;
                 opacity: 1;
                 visibility: visible;
-                padding: 24px;
+                padding: 24px 24px !important;
+            }
+            /* Tap targets for mobile navigation links */
+            nav a, .nav a {
+                padding: 12px 0 !important;
+                display: block !important;
+                width: 100% !important;
             }
             .menu-toggle {
                 display: flex;
@@ -1373,21 +1511,11 @@
             .menu-toggle.active span:nth-child(3) {
                 transform: translateY(-7px) rotate(-45deg);
             }
-            h2, .section-header h2 {
-                font-size: 30px;
-            }
-            h3 {
-                font-size: 22px;
-            }
+
+            /* Hero & Section adjustments */
             .hero {
                 padding-top: 120px;
                 padding-bottom: 60px;
-            }
-            .hero-text h1 {
-                font-size: 38px;
-            }
-            .section-padding {
-                padding: 48px 0;
             }
             .pricing-grid {
                 grid-template-columns: 1fr;
@@ -1403,7 +1531,6 @@
             }
             .roi-grid {
                 grid-template-columns: 1fr;
-                gap: 24px;
             }
             .roi-card {
                 padding: 28px 20px;
@@ -1419,6 +1546,60 @@
             }
             .services-grid {
                 grid-template-columns: 1fr;
+            }
+
+            /* 6. Pricing Slider thumb size refinement */
+            .range-slider::-webkit-slider-thumb {
+                width: 24px !important;
+                height: 24px !important;
+            }
+            .range-slider::-moz-range-thumb {
+                width: 24px !important;
+                height: 24px !important;
+            }
+            .range-slider::-ms-thumb {
+                width: 24px !important;
+                height: 24px !important;
+            }
+
+            /* 7. FAQ summary touch height & comfortable padding */
+            .faq-item summary {
+                min-height: 44px !important;
+                padding: 16px 20px !important;
+                font-size: 15px !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .cpa-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 32px !important;
+            }
+            h2,
+            .section-header h2,
+            .about-info h2,
+            .contact-info h2,
+            .faq-info h2,
+            .pricing-slider-container h3 {
+                font-size: 24px !important;
+            }
+            .hero-actions {
+                flex-direction: column !important;
+                gap: 12px !important;
+            }
+            .hero-actions .btn {
+                width: 100% !important;
+            }
+            .container {
+                padding: 0 16px !important;
+            }
+            .section-padding {
+                padding: 32px 0 !important;
             }
         }
 
@@ -1550,53 +1731,7 @@
             aspect-ratio: 1.2;
         }
 
-        @media (max-width: 1024px) {
-            .overnight-model-grid {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto;
-                gap: 24px;
-            }
-            .overnight-visual {
-                grid-column: 1;
-                grid-row: 1;
-                margin-bottom: 16px;
-            }
-            .sticky-visual-container {
-                max-width: 300px;
-                margin: 0 auto;
-            }
-            .steps-around {
-                display: contents;
-            }
-            .steps-around .step-item {
-                grid-column: 1 !important;
-                justify-self: stretch !important;
-            }
-            .steps-around .step-item:nth-child(1) { grid-row: 2; }
-            .steps-around .step-item:nth-child(2) { grid-row: 3; }
-            .steps-around .step-item:nth-child(3) { grid-row: 4; }
-            .steps-around .step-item:nth-child(4) { grid-row: 5; }
-            .steps-around .step-card {
-                max-width: 100%;
-            }
-            .cpa-grid-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            .cpa-visual {
-                order: -1;
-            }
-            .cpa-visual-container {
-                max-width: 480px;
-                margin: 0 auto;
-            }
-        }
 
-        @media (max-width: 640px) {
-            .cpa-cards-grid {
-                grid-template-columns: 1fr;
-            }
-        }
 
         /* Two-Tier Services Layout */
         .services-tier-title {
@@ -1811,28 +1946,7 @@
             line-height: 1.6;
         }
 
-        @media (max-width: 1024px) {
-            .services-grid-3, .services-grid-2 {
-                grid-template-columns: 1fr;
-                max-width: 100%;
-            }
-            .trust-deck {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-            .trust-column {
-                gap: 20px;
-            }
-            .trust-visual {
-                order: -1;
-                max-width: 320px;
-                margin: 0 auto;
-            }
-            .faq-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-        }
+
     </style>
     <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
 </head>
