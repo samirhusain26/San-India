@@ -1672,10 +1672,27 @@
         }
         .trust-deck {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 1fr 1.1fr 1fr;
             gap: 32px;
             margin-top: 40px;
-            padding-bottom: 32px;
+            padding-bottom: 40px;
+            align-items: center;
+        }
+        .trust-column {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .trust-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .trust-visual dotlottie-player {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
         }
         .trust-card {
             background: var(--bg-base);
@@ -1801,7 +1818,15 @@
             }
             .trust-deck {
                 grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .trust-column {
                 gap: 20px;
+            }
+            .trust-visual {
+                order: -1;
+                max-width: 320px;
+                margin: 0 auto;
             }
             .faq-grid {
                 grid-template-columns: 1fr;
@@ -1935,48 +1960,59 @@
 
             <!-- Staggered Card Deck of Trust Features -->
             <div class="trust-deck">
-                <!-- Proven Expertise -->
-                <div class="trust-card">
-                    <h3>
-                        <div class="trust-card-icon">
-                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
-                        </div>
-                        Proven Expertise
-                    </h3>
-                    <p>Over a quarter-century of experience managing diverse back-office operations across U.S. retail, logistics, and CPA markets.</p>
+                <!-- Left Column Cards -->
+                <div class="trust-column">
+                    <!-- Proven Expertise -->
+                    <div class="trust-card">
+                        <h3>
+                            <div class="trust-card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                            </div>
+                            Proven Expertise
+                        </h3>
+                        <p>Over a quarter-century of experience managing diverse back-office operations across U.S. retail, logistics, and CPA markets.</p>
+                    </div>
+
+                    <!-- Tailored Solutions -->
+                    <div class="trust-card">
+                        <h3>
+                            <div class="trust-card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                            </div>
+                            Tailored Solutions
+                        </h3>
+                        <p>Highly flexible service agreements and transaction volume tiers designed to adjust seamlessly to your growth and business cycles.</p>
+                    </div>
                 </div>
 
-                <!-- Tailored Solutions -->
-                <div class="trust-card">
-                    <h3>
-                        <div class="trust-card-icon">
-                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-                        </div>
-                        Tailored Solutions
-                    </h3>
-                    <p>Highly flexible service agreements and transaction volume tiers designed to adjust seamlessly to your growth and business cycles.</p>
+                <!-- Center Animation -->
+                <div class="trust-visual">
+                    <dotlottie-player src="/Interview.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>
                 </div>
 
-                <!-- Specialized Team -->
-                <div class="trust-card">
-                    <h3>
-                        <div class="trust-card-icon">
-                            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                        </div>
-                        Specialized Team
-                    </h3>
-                    <p>Seasoned accountants and analysts rigorously trained in standard U.S. tax codes, bookkeeping methods, and platform administration.</p>
-                </div>
+                <!-- Right Column Cards -->
+                <div class="trust-column">
+                    <!-- Specialized Team -->
+                    <div class="trust-card">
+                        <h3>
+                            <div class="trust-card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            </div>
+                            Specialized Team
+                        </h3>
+                        <p>Seasoned accountants and analysts rigorously trained in standard U.S. tax codes, bookkeeping methods, and platform administration.</p>
+                    </div>
 
-                <!-- Trusted Partnership -->
-                <div class="trust-card">
-                    <h3>
-                        <div class="trust-card-icon">
-                            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        </div>
-                        Trusted Partnership
-                    </h3>
-                    <p>We work as an extension of your company. We align our delivery schedules with your objectives to support your bottom line.</p>
+                    <!-- Trusted Partnership -->
+                    <div class="trust-card">
+                        <h3>
+                            <div class="trust-card-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            </div>
+                            Trusted Partnership
+                        </h3>
+                        <p>We work as an extension of your company. We align our delivery schedules with your objectives to support your bottom line.</p>
+                    </div>
                 </div>
             </div>
         </div>
