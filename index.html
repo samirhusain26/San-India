@@ -79,7 +79,7 @@
         }
 
         .section-padding {
-            padding: 120px 0;
+            padding: 80px 0;
         }
 
         section {
@@ -93,7 +93,7 @@
         }
 
         .section-header {
-            margin-bottom: 56px;
+            margin-bottom: 40px;
         }
 
         .section-header h2 {
@@ -301,8 +301,8 @@
         /* Hero Section */
         .hero {
             position: relative;
-            padding-top: 180px;
-            padding-bottom: 120px;
+            padding-top: 150px;
+            padding-bottom: 90px;
             background: radial-gradient(circle at 80% 20%, rgba(79, 70, 229, 0.04) 0%, transparent 40%),
                         radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.02) 0%, transparent 40%);
         }
@@ -474,7 +474,7 @@
 
         .security-cards-grid {
             grid-template-columns: repeat(3, 1fr);
-            margin-bottom: 56px;
+            margin-bottom: 0;
         }
 
         .service-card {
@@ -1387,7 +1387,7 @@
                 font-size: 38px;
             }
             .section-padding {
-                padding: 60px 0;
+                padding: 48px 0;
             }
             .pricing-grid {
                 grid-template-columns: 1fr;
@@ -1648,7 +1648,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 32px;
-            margin-bottom: 56px;
+            margin-bottom: 40px;
             box-shadow: var(--shadow-subtle);
         }
         .trust-stat-item {
@@ -1912,8 +1912,7 @@
     <!-- Why Businesses Trust Us (Trust & Statistics Section) -->
     <section class="trust-section section-padding" id="why-trust-us">
         <div class="container">
-            <div class="section-header" style="text-align: center; margin-bottom: 56px;">
-                <span class="badge-accent">Why Trust Us</span>
+            <div class="section-header" style="text-align: center; margin-bottom: 40px;">
                 <h2>Why U.S. Businesses Trust San India</h2>
                 <p style="margin: 0 auto;">With 25+ years of operational support experience, we combine practical U.S. accounting knowledge, secure cloud-only execution, and continuous overnight capacity.</p>
             </div>
@@ -2375,16 +2374,7 @@
                 </div>
             </div>
             
-            <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;">
-                <div style="background: var(--bg-base); border: 1px solid var(--border-color); padding: 24px; border-radius: 8px;">
-                    <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--color-primary);">Do you save our system passwords?</h4>
-                    <p style="font-size: 14px; color: var(--text-muted);">No. We never collect or store master passwords. We access QuickBooks, Xero, or online platforms via standard multi-user client invites, or via password management systems like LastPass or 1Password where your team retains master administrative controls.</p>
-                </div>
-                <div style="background: var(--bg-base); border: 1px solid var(--border-color); padding: 24px; border-radius: 8px;">
-                    <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--color-primary);">Is our data stored in India?</h4>
-                    <p style="font-size: 14px; color: var(--text-muted);">No. All client files are stored on secure cloud servers (usually hosted by Intuit, Xero, or secure U.S. data services). Our accountants simply query and edit these records on the cloud in real-time, leaving no local copies on Indian devices.</p>
-                </div>
-            </div>
+
         </div>
     </section>
 
@@ -2652,14 +2642,14 @@
 
                 <!-- FAQ Right Accordions -->
                 <div class="faq-accordion">
-                    <!-- Q1 -->
+                    <!-- Q1 (Combined Timezone & Turnaround) -->
                     <details class="faq-item" name="faq-group" open>
                         <summary>
-                            What time zones do you support?
+                            What time zones do you support, and what is the typical turnaround time?
                             <svg class="faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                         </summary>
                         <div class="faq-content">
-                            We align directly with U.S. business hours. Your evening is our morning — our team in India works through your night, meaning all assigned files, data logs, and reconciliations are completed and waiting for you at daybreak.
+                            We align directly with U.S. business hours. Your evening is our morning — our team in India works through your night, meaning all assigned files, bookkeeping, and reconciliations are completed overnight. Standard tasks submitted by 5:00 PM EST are completed and waiting in your portal by 9:00 AM EST the next morning.
                         </div>
                     </details>
 
@@ -2674,7 +2664,18 @@
                         </div>
                     </details>
 
-                    <!-- Q3 -->
+                    <!-- Q3 (New: Passwords & Storage Location Combined from Security Hub) -->
+                    <details class="faq-item" name="faq-group">
+                        <summary>
+                            Where is our data stored, and how are passwords handled?
+                            <svg class="faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                        </summary>
+                        <div class="faq-content">
+                            All client files remain on secure cloud servers (hosted by Intuit, Xero, or secure U.S. data services) with zero local storage on Indian devices. Furthermore, we never collect or store master passwords, accessing your accounts only via multi-user invites or secure password management systems (like LastPass or 1Password) where you retain master administrative control.
+                        </div>
+                    </details>
+
+                    <!-- Q4 -->
                     <details class="faq-item" name="faq-group">
                         <summary>
                             Which accounting software do you work with?
@@ -2682,17 +2683,6 @@
                         </summary>
                         <div class="faq-content">
                             Our team is highly proficient in all major U.S. accounting and enterprise resource platforms, including QuickBooks Desktop/Online, Xero, Zoho Books, NetSuite, and Sage, alongside standard integration tools like Bill.com, Hubdoc, and Gusto.
-                        </div>
-                    </details>
-
-                    <!-- Q4 -->
-                    <details class="faq-item" name="faq-group">
-                        <summary>
-                            What is the typical turnaround time?
-                            <svg class="faq-icon-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                        </summary>
-                        <div class="faq-content">
-                            Standard daily bookkeeping tasks, invoice processing, bank reconciliations, and data logs have a 100% overnight turnaround. Tasks submitted by 5:00 PM EST are delivered by 9:00 AM EST the next morning.
                         </div>
                     </details>
 
@@ -2811,10 +2801,9 @@
                         <li><a href="#security">Security Hub</a></li>
                     </ul>
                     <div style="margin-top: 24px;">
-                        <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: #FFFFFF;">Email Contacts</h4>
+                        <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: #FFFFFF;">Email Contact</h4>
                         <p style="font-size: 13.5px; color: var(--text-gray); line-height: 1.5; margin: 0;">
-                            <a href="mailto:sanjay@san-india.com" style="color: var(--text-gray); text-decoration: none; transition: var(--transition-smooth);">sanjay@san-india.com</a><br>
-                            <a href="mailto:aijaz@san-india.com" style="color: var(--text-gray); text-decoration: none; transition: var(--transition-smooth);">aijaz@san-india.com</a>
+                            <a href="mailto:info@san-india.com" style="color: var(--text-gray); text-decoration: none; transition: var(--transition-smooth);">info@san-india.com</a>
                         </p>
                     </div>
                 </div>
