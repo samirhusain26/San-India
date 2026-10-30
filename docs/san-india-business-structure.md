@@ -1,21 +1,93 @@
-# San India - Complete Business Structure
+# San India - Business Structure, Website Content, and Growth Plan
 
 > **Website:** [https://san-india.com](https://san-india.com)
-> **Platform:** WordPress (Onum Theme)
-> **Last Reviewed:** March 7, 2026
+> **Current local site:** `index.html`
+> **Current platform:** Custom HTML/CSS/JavaScript single-page website, developed with Vite
+> **Last Updated:** May 31, 2026
+
+---
+
+## Current Documentation Status
+
+This document is the source of truth for San India's business positioning, website content, and marketing direction.
+
+San India should be presented as an **overnight bookkeeping and back-office outsourcing company for U.S. businesses**, not as a generic digital marketing, SEO, PPC, or web design agency.
+
+The original live WordPress site used the Onum theme and contained a large amount of unrelated template content. That audit is preserved below as legacy context because it explains why the site needed to be rebuilt. The current project direction is the custom single-page website in `index.html`.
+
+---
+
+## Executive Summary
+
+San India is a Ujjain-based operations partner for U.S. businesses that need bookkeeping and back-office work completed overnight. The offer is built around a practical time-zone promise: a U.S. client sends work at the end of the day, the India team completes it during Indian business hours, and the client starts the next morning with clean books, reconciled data, reports, or completed admin tasks.
+
+The website should sell three things clearly:
+
+1. **Speed:** 5 PM U.S. handoff, 9 AM U.S. delivery for standard recurring work.
+2. **Capacity:** a back-office team that can support bookkeeping, payroll, reporting, admin, and data tasks.
+3. **Trust:** secure access, confidentiality, reliable process, named leadership, and eventually proof through testimonials, certifications, and case studies.
+
+The current site is intentionally a focused one-page experience rather than a broad agency site. It should help prospects understand the overnight model, see the real services, choose a transaction-volume tier, and schedule a conversation.
+
+## Current Site Snapshot
+
+| Item | Current Direction |
+|------|-------------------|
+| Business category | Overnight bookkeeping and back-office outsourcing |
+| Main audience | U.S. small businesses and CPA firms |
+| Main promise | Work submitted in the U.S. evening is completed by the next U.S. morning |
+| Main site file | `index.html` |
+| Site type | Custom single-page application |
+| Build tooling | Vite |
+| Styling | Inline vanilla CSS in `index.html` |
+| Behavior | Vanilla JavaScript in `index.html` |
+| Visual assets | Lottie / DotLottie animations in `public/` |
+| Content source of truth | This document |
+| Legacy risk | Old WordPress/Onum template content should not return |
+
+## Content Positioning
+
+### One-Sentence Description
+
+San India helps U.S. businesses and CPA firms get bookkeeping, payroll, reporting, admin, and support work completed overnight by an experienced back-office team in India.
+
+### Short Pitch
+
+Send the work before you close for the day. San India's team in Ujjain works through your night and delivers completed bookkeeping and back-office tasks before your next morning begins.
+
+### Primary CTA
+
+Book a discovery call or schedule an overnight workflow consultation.
+
+### Secondary CTA
+
+Choose a service tier based on monthly transaction volume.
+
+### Avoid This Positioning
+
+- Digital marketing agency
+- SEO/PPC vendor
+- Web design shop
+- Generic virtual assistant marketplace
+- Anonymous offshore staffing company
+- Theme-demo portfolio site
 
 ---
 
 ## Table of Contents
 
-1. [Company Overview](#company-overview)
-2. [Core Business Services](#core-business-services)
-3. [How It Works](#how-it-works)
-4. [Pricing Plans](#pricing-plans)
-5. [Team](#team)
-6. [Contact Information](#contact-information)
-7. [Website Page Structure](#website-page-structure)
-8. [Template vs Custom Content](#template-vs-custom-content)
+1. [Executive Summary](#executive-summary)
+2. [Current Site Snapshot](#current-site-snapshot)
+3. [Content Positioning](#content-positioning)
+4. [Company Overview](#company-overview)
+5. [Core Business Services](#core-business-services)
+6. [How It Works](#how-it-works)
+7. [Service Tiers](#service-tiers)
+8. [Team](#team)
+9. [Contact Information](#contact-information)
+10. [Current Website Content](#current-website-content)
+11. [Legacy WordPress Audit](#legacy-wordpress-audit)
+12. [Marketing Plan, Critique & Strategic Recommendations](#marketing-plan-critique--strategic-recommendations)
 
 ---
 
@@ -29,6 +101,8 @@
 - "Your books balanced overnight. While you rest, our team in India works through the night."
 - 25+ years of experience across diverse industries
 - Team of seasoned finance professionals
+- Transaction-volume service tiers that help prospects self-identify their expected workload
+- A full back-office team rather than a single freelance bookkeeper
 
 ### Core Values
 
@@ -40,8 +114,8 @@
 
 ### Key Leadership
 
-- **Sanjay Sharma** - Primary contact / Owner (LinkedIn: linkedin.com/in/sanjay-sharma-4a089616)
-- **Aijaz** - Secondary contact
+- **Sanjay Sharma** - Owner / primary contact (LinkedIn: linkedin.com/in/sanjay-sharma-4a089616)
+- **Aijaz** - Head of back-office and delivery operations / secondary contact
 - Associated email domain: `ntiertechnologies.info` (seen in blog author field)
 
 ---
@@ -109,69 +183,32 @@ Step 4: Morning Delivery
 
 ---
 
-## Pricing Plans
+## Service Tiers
 
-### Digital Marketing Plans (Template Content)
+The current site uses transaction-volume tiers rather than published dollar pricing. The goal is to let prospects self-select their expected workload and then book a call for exact pricing.
 
-#### Monthly Plans
+| Plan | Monthly Volume | Best For | Positioning |
+|------|----------------|----------|-------------|
+| **Basic** | Up to 300 transactions/month | Small businesses with straightforward books | Essential bookkeeping and monthly reporting support |
+| **Standard** | Up to 1,000 transactions/month | Growing businesses with more frequent finance operations | Expanded bookkeeping, reconciliation, reporting, and recurring support |
+| **Premium** | Unlimited transactions/month | Higher-volume or multi-entity businesses | Dedicated analyst support and broader back-office coverage |
 
-| Plan | Price | Keywords | Optimizations | Press Releases |
-|------|-------|----------|---------------|----------------|
-| Standard | $69.99/mo | 2,100 | 5 | 3 |
-| Economy | $79.99/mo | 3,100 | 10 | 5 |
-| Executive | $89.99/mo | 5,100 | 15 | 10 |
+Pricing should be described as tailored to business complexity, transaction volume, reporting requirements, software stack, and turnaround expectations.
 
-All include: Social Media Marketing, One Way Link Building
-
-#### Annual Plans
-
-| Plan | Price |
-|------|-------|
-| Standard | $299.99/yr |
-| Economy | $399.99/yr |
-| Executive | $499.99/yr |
-
-### Social Media Marketing Plans (Template Content)
-
-| Plan | Price | Posts/Month | Platforms |
-|------|-------|-------------|-----------|
-| Basic | $59.99/mo | 5 | 2 |
-| Essential | $89.99/mo | 10 | 3 |
-| Growth | $169.99/mo | 20 | 4 |
-
-### PPC Management Plans (Template Content)
-
-| Plan | Price | Budget Range | Platforms |
-|------|-------|-------------|-----------|
-| Basic | $249.99/mo | $500-$999 | 1 |
-| Essential | $499.99/mo | $1,000-$1,999 | 2 |
-| Growth | $749.99/mo | $2,000-$3,500 | 3 |
-
-> **Note:** The digital marketing, social media, and PPC pricing appears to be from the Onum WordPress theme template and may not reflect actual San India pricing. The bookkeeping tiers (Basic/Standard/Premium) on the homepage appear to be the real service offering.
+Legacy SEO, PPC, social media, keyword, and digital marketing pricing is not part of the San India offer.
 
 ---
 
 ## Team
 
-### Listed on Website (Template Placeholder Names)
-
-| Name | Title |
-|------|-------|
-| Gina Bruno | CEO |
-| Regina Blackly | CTO |
-| David Ferry | Web Developer |
-| Olivia Chee | General Manager |
-| Christina Tores | Web Designer |
-| Robert Cooper | Web Developer |
-
-> **Note:** These team members appear to be from the Onum theme demo content and likely do not represent the actual San India team.
-
-### Actual Known Personnel
+Only verified San India personnel should be named in current website content.
 
 | Name | Role | Contact |
 |------|------|---------|
 | **Sanjay Sharma** | Owner / Primary Contact | sanjay@san-india.com, +91-9425093237 |
-| **Aijaz** | Secondary Contact | aijaz@san-india.com, +91-9425093238 |
+| **Aijaz** | Head of Back-Office & Delivery Operations / Secondary Contact | aijaz@san-india.com, +91-9425093238 |
+
+The old Onum theme listed placeholder team members such as Gina Bruno, Regina Blackly, David Ferry, Olivia Chee, Christina Tores, and Robert Cooper. Those names are template content and should not appear in the current site.
 
 ---
 
@@ -198,7 +235,114 @@ India
 
 ---
 
-## Website Page Structure
+## Current Website Content
+
+The current project is a custom single-page website located at `index.html`. It uses semantic HTML, inline CSS, vanilla JavaScript, Vite, and DotLottie/Lottie animation assets. The site is intended to replace the old WordPress theme content with a focused San India sales experience.
+
+### Current Single-Page Sections
+
+| Section | Purpose |
+|---------|---------|
+| `#home` | Hero section with the overnight bookkeeping value proposition |
+| `#about` | Company overview, 25+ years positioning, and leadership cards for Sanjay and Aijaz |
+| `#why-trust-us` | Trust-oriented proof points around experience, overnight delivery, dedicated analysts, secure access, and U.S.-aligned work |
+| `#services` | Five real service categories: bookkeeping, payroll, financial reporting, HR/admin, and customer support/data entry |
+| `#industries` | Target verticals including e-commerce, healthcare, hospitality, real estate, construction, services, and startups |
+| `#cpa-firms` | White-label partner positioning for CPA firms that need bookkeeping capacity |
+| `#security` | Confidentiality, access control, secure file handling, and process-oriented trust messaging |
+| `#how-it-works` | Four-step delivery model: onboarding, evening assignment, overnight execution, morning delivery |
+| `#pricing` | Transaction-volume service tiers and interactive recommendation slider |
+| `#faq` | Common buyer objections and operational questions |
+| `#contact` | Contact details, scheduling CTA, and direct outreach path |
+
+### Current Site Messaging
+
+Primary headline direction:
+
+> While America sleeps, your books get done.
+
+Primary operational promise:
+
+> Send work by 5 PM U.S. time. Wake up to completed bookkeeping and back-office tasks by 9 AM.
+
+The site should continue to emphasize:
+
+- Overnight execution through India-U.S. time zone advantage
+- Cost-effective support compared with U.S. in-house hiring
+- Process, confidentiality, and secure access
+- Clear service categories instead of vague "virtual assistant" positioning
+- CPA firm partnership potential
+- Transaction-volume tiers rather than unrelated template pricing
+
+### Page Content Inventory
+
+| Area | Current Content Goal | Notes for Future Updates |
+|------|----------------------|--------------------------|
+| Hero | Make the overnight delivery promise obvious within the first few seconds | Keep copy concrete and operational |
+| About | Explain who San India is, where the team is based, and why the time-zone model works | Use real leadership details only |
+| Trust | Reduce buyer anxiety around offshore financial operations | Add verified certifications, testimonials, and proof as they become available |
+| Services | Show the five actual services without drifting into unrelated agency work | Keep service names plain and buyer-recognizable |
+| Industries | Help visitors see themselves in the offer | Expand only with industries San India can actually support |
+| CPA Firms | Position San India as white-label capacity for firms with staffing constraints | This is likely one of the strongest channels |
+| Security | Address confidentiality, access, data handling, and process discipline | Avoid unsupported compliance claims |
+| Process | Show the handoff, execution, delivery, and feedback loop | Keep the 5 PM to 9 AM model central |
+| Pricing | Let prospects map themselves to Basic, Standard, or Premium by transaction volume | Publish dollar pricing only when confirmed by the business |
+| FAQ | Answer trust, workflow, software, turnaround, and communication objections | Use questions from real sales calls over time |
+| Contact | Make it easy to schedule a call or email the team | Add U.S. phone number once available |
+
+### Website Improvement Backlog
+
+| Priority | Item | Why It Matters |
+|----------|------|----------------|
+| P0 | Verify the live domain serves the focused custom site | Prevents prospects from seeing old WordPress template content |
+| P0 | Add real testimonials or client references | Builds trust for financial services buyers |
+| P0 | Add verified software capabilities | Buyers need to know whether San India can work in QuickBooks, Xero, Gusto, Bill.com, Zoho, etc. |
+| P0 | Add stronger security details | Financial data access is the largest buyer concern |
+| P1 | Add case studies | Makes the offer concrete and credible |
+| P1 | Add a U.S. virtual phone number | Reduces friction for U.S. prospects |
+| P1 | Create deeper CPA-firm content | CPA partnerships are a high-leverage acquisition channel |
+| P2 | Build SEO content around actual bookkeeping problems | Replaces old SEO-agency blog content with useful lead-generation content |
+
+### Current Technical Structure
+
+```
+.
+├── index.html
+├── package.json
+├── vite.config.js
+├── public/
+│   ├── Interview.lottie
+│   ├── Isometric working day scene.lottie
+│   ├── Office illustration.lottie
+│   ├── web design Lottie animation.lottie
+│   └── work from home.lottie
+└── docs/
+    └── san-india-business-structure.md
+```
+
+### Development Commands
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+### Content Rules for Future Edits
+
+- Keep all pages and sections tied to bookkeeping, accounting, payroll, admin, reporting, customer support, or CPA-firm back-office workflows.
+- Do not add SEO/PPC/content marketing pages unless the business explicitly changes direction.
+- Do not use fake team members, fake testimonials, fake client logos, stock case studies, or placeholder portfolio projects.
+- Prefer specific operational copy over broad agency language.
+- Treat security, confidentiality, and trust as core conversion content.
+- Use Sanjay and Aijaz as the only named people unless the business provides additional verified team members.
+
+## Legacy WordPress Audit
+
+The following section describes the old WordPress/Onum site structure and the template-content problem that prompted the custom site rebuild. It is kept for historical context and cleanup reference.
+
+### Legacy WordPress Page Structure
 
 ### Main Pages
 
@@ -333,9 +477,11 @@ The blog author email (`sanjay@ntiertechnologies.info`) suggests San India may b
 
 ---
 
-## Summary
+## Legacy Audit Summary
 
-**San India** is fundamentally an **overnight bookkeeping and back-office outsourcing firm** based in Ujjain, India, targeting U.S. businesses. The website is currently built on the Onum WordPress theme with significant template content remaining. The homepage carries the actual business messaging, while most interior pages still display the theme's default digital marketing agency content and need to be customized to reflect San India's actual bookkeeping, payroll, HR, and financial services offerings.
+**San India** is fundamentally an **overnight bookkeeping and back-office outsourcing firm** based in Ujjain, India, targeting U.S. businesses. The old WordPress/Onum site mixed that real business idea with unrelated theme-demo content for SEO, PPC, portfolios, fake team members, fake testimonials, and generic agency pages.
+
+The current custom single-page site is the corrective direction: one focused page that presents the real services, real leadership, overnight process, target industries, CPA-firm partner offer, security messaging, and transaction-volume service tiers.
 
 ---
 ---
@@ -346,23 +492,23 @@ The blog author email (`sanjay@ntiertechnologies.info`) suggests San India may b
 
 ---
 
-## Part 1: Honest Critique — Where Things Stand Today
+## Part 1: Honest Critique — Website Progress and Remaining Risks
 
-### The Website is Actively Hurting You
+### Legacy Website Risk
 
-This is the single biggest issue. Right now, **the website works against you, not for you.** Here's why:
+The original WordPress/Onum site created a serious credibility problem. If a potential U.S. client clicked past the homepage, they could encounter generic SEO agency content, fake team members, fake testimonials, and unrelated pricing. That was especially damaging for a business asking prospects to trust it with financial data.
 
-1. **~80% of the site is template filler.** If a potential U.S. client clicks past the homepage — to Services, Team, Testimonials, FAQ, or Blog — they see generic SEO agency content about "keywords," "link building," and placeholder people named "Gina Bruno." This immediately destroys credibility. A business owner evaluating whether to trust you with their finances will leave.
+Key legacy issues:
 
-2. **The template content contradicts your real business.** The service pages advertise SEO, PPC, and social media marketing. The pricing pages show keyword packages. None of this is what you actually sell. A confused visitor does not become a client.
+1. **Template filler contradicted the real business.** SEO, PPC, content marketing, and app-development pages made San India look like a digital agency instead of a bookkeeping partner.
 
-3. **Fake team, fake testimonials, fake partners.** The team page shows stock-photo people with made-up names. The testimonials literally say "Onum" (the theme name). The partner logos link to ThemeForest. This is worse than having no team/testimonial page at all — it signals that the business is not real.
+2. **Fake team and testimonial content damaged trust.** Placeholder names and Onum references should never appear in the current site.
 
-4. **No trust signals for financial services.** Handing over your books to someone requires enormous trust. The website has zero: no certifications displayed, no real client logos, no case studies, no data security policies, no compliance badges, no insurance mentions.
+3. **Financial trust signals were missing.** A bookkeeping buyer needs to see security, confidentiality, process, software familiarity, proof, and clear ownership.
 
-5. **Contact page has a Seattle address.** The template's default U.S. address (`411 University St, Seattle`) is still on the contact page alongside the real Ujjain address. This is confusing at best, deceptive at worst.
+4. **Contact details were confusing.** Any unrelated addresses, old domains, or template emails should be removed or explained.
 
-**Verdict:** Before spending a single dollar on marketing, the website needs to be stripped down and rebuilt with real content. Driving traffic to this site in its current state would waste money.
+**Current verdict:** The custom SPA has addressed the biggest positioning problem by focusing the site on San India's actual overnight bookkeeping and back-office offer. The next risk is proof: the site still needs real testimonials, certifications, software logos, case studies, and stronger security evidence before paid acquisition should scale.
 
 ---
 
@@ -392,8 +538,7 @@ The India-to-U.S. bookkeeping outsourcing space is crowded with well-branded com
 | **WhizConsulting** | End-to-end bookkeeping outsourcing | Content marketing, guides, thought leadership |
 | **The Algebra Group** | Outsourced bookkeeping & accounting | Modern branding, clear pricing |
 
-**What they all have that San India currently lacks:**
-- Professional, custom-built websites with real content
+**What established competitors often have that San India should continue building:**
 - Dedicated pages per service with detailed scope descriptions
 - Client testimonials with real names and company logos
 - Certifications (QuickBooks ProAdvisor, Xero Certified, etc.)
@@ -415,7 +560,7 @@ These are gaps that, if not addressed, will make it very difficult to win client
 | **No software certifications** | Clients need to know you can work in their stack. QuickBooks alone has 80%+ market share among U.S. small businesses. | Get and display QuickBooks ProAdvisor, Xero Certified Partner, and any other relevant certifications |
 | **No real testimonials** | Social proof is the #1 conversion driver for professional services. | Collect video/written testimonials from even 3-5 real clients. Use their first name + industry at minimum |
 | **No case studies** | Prospects want to see "someone like me" succeeded with you. | Create 2-3 case studies: industry, problem, what you did, measurable result (e.g., "Reduced monthly close time from 12 days to 3 days") |
-| **No clear pricing on the site** | The homepage mentions Basic/Standard/Premium but no dollar amounts. Meanwhile the template pricing ($69.99 for SEO keywords) is still live and creates confusion. | Either publish real pricing or clearly say "Custom pricing — book a call" with a prominent CTA |
+| **No clear dollar pricing on the site** | The current site intentionally uses Basic/Standard/Premium service tiers without dollar amounts. That is acceptable if the CTA clearly sets expectations for custom pricing. | Either publish real pricing ranges or clearly say "Custom pricing — book a call" with a prominent CTA |
 | **No U.S. phone number** | Only Indian phone numbers are listed. A U.S. prospect seeing +91 numbers may hesitate. | Get a U.S. virtual number (Google Voice, Grasshopper, or OpenPhone) for ~$15-30/month |
 | **No booking/scheduling tool** | There's a "Free Quote" page but no way to book a discovery call. | Add Calendly or Cal.com integration so prospects can self-schedule |
 | **No onboarding documentation** | The "How It Works" section is 4 bullet points. For a financial services engagement, prospects need more detail. | Create a detailed onboarding guide: what access you need, how data is transferred, what the first week looks like, SLAs |
@@ -434,18 +579,18 @@ These are gaps that, if not addressed, will make it very difficult to win client
 
 ## Part 3: Marketing Plan
 
-### Phase 0: Fix the Foundation (Weeks 1-4)
+### Phase 0: Fix the Foundation
 
-**Nothing else matters until the website is credible.** Do not spend on ads or outreach until this is done.
+The custom single-page site is the foundation. Keep improving it until it can support outreach and paid traffic without creating trust friction.
 
 | Action | Details | Priority |
 |--------|---------|----------|
-| **Strip all template content** | Remove or unpublish every page that has Onum default content: fake team, fake testimonials, SEO service pages, template pricing, Seattle address, blog posts, portfolio pages, partner logos | P0 |
-| **Rewrite 5 core pages** | Homepage (keep/refine), About (real story, real team, real photos), Services (5 actual services with detailed scope), How It Works (detailed process), Contact (real info only, add Calendly) | P0 |
-| **Add trust infrastructure** | Data security policy page, certifications display, real testimonials (even 2-3), software logos you support | P0 |
+| **Keep legacy template content out** | Do not reintroduce fake team members, SEO/PPC service pages, template pricing, generic blog posts, or unrelated portfolio content | P0 |
+| **Strengthen current SPA content** | Continue refining the hero, About, Services, Process, Security, Pricing, FAQ, and Contact sections in `index.html` | P0 |
+| **Add trust infrastructure** | Add certifications, real testimonials, software logos, case studies, security policy detail, and insurance/compliance language when verified | P0 |
 | **Get a U.S. virtual number** | Display prominently in header alongside Indian number | P0 |
 | **Professional email** | Ensure all outbound communication comes from @san-india.com, not @ntiertechnologies.info | P0 |
-| **Remove unused pages** | Delete /home-1/ through /home-9/, all utility/element pages, shop/cart/checkout — they're WordPress theme demos that dilute SEO and confuse visitors | P0 |
+| **Connect scheduling and lead capture** | Keep the booking CTA functional and make sure contact submissions have a reliable follow-up workflow | P0 |
 
 ### Phase 1: Organic Growth & Content (Months 2-4)
 
@@ -536,7 +681,7 @@ This is your most unique selling proposition. Most competitors say "outsource to
 | Metric | Target (6 months) | Tool |
 |--------|-------------------|------|
 | Website visitors/month | 1,000+ | Google Analytics |
-| Contact form submissions/month | 15-20 | WordPress form plugin |
+| Contact form submissions/month | 15-20 | Site form / analytics event |
 | Discovery calls booked/month | 8-10 | Calendly |
 | LinkedIn connection acceptance rate | 30%+ | Sales Navigator |
 | Cold email reply rate | 5-10% | Instantly.ai / Apollo |
@@ -546,28 +691,28 @@ This is your most unique selling proposition. Most competitors say "outsource to
 
 ---
 
-## Part 7: Quick Wins (Do This Week)
+## Part 7: Quick Wins
 
-1. **Unpublish all template pages** — right now, today. Every day they're live, they hurt your credibility with anyone who visits.
-2. **Write a real About page** — who is Sanjay, who is Aijaz, what is the company story, why did you start this, what makes your team qualified. Use real photos.
-3. **Get a U.S. phone number** — takes 10 minutes with Google Voice or OpenPhone.
-4. **Ask 3 existing/past clients for a testimonial** — even a 2-sentence email quote with their first name and industry.
-5. **Optimize Sanjay's LinkedIn profile** — headline should say what you do ("Helping U.S. businesses get their books done overnight | Founder, San India"), not just a job title.
-6. **Post on LinkedIn today** — something simple about the accountant shortage or the overnight bookkeeping concept. Start building the habit.
+1. **Verify the live domain points to the focused San India site** rather than the old WordPress template pages.
+2. **Collect 3 real testimonials** from existing or past clients, even if the first version only uses first name, industry, and permission-approved wording.
+3. **Add verified software/tool logos** for platforms the team can actually support, such as QuickBooks, Xero, Zoho, FreshBooks, Bill.com, Gusto, or client-specific systems.
+4. **Get a U.S. phone number** through a virtual phone provider and display it alongside Indian contact details.
+5. **Create one CPA-firm outreach page or section variant** focused on white-label bookkeeping capacity.
+6. **Optimize Sanjay's LinkedIn profile** around the same overnight bookkeeping message used on the site.
 
 ---
 
 ## Bottom Line Assessment
 
-**The business idea is strong. The execution on the website is not there yet.**
+**The business idea is strong, and the custom site is now pointed in the right direction.**
 
 You're sitting on a genuinely good value proposition (overnight bookkeeping at 50-70% savings) in a market with massive tailwinds (U.S. accountant shortage, growing acceptance of offshore work). The overnight angle is sharper than what most competitors lead with.
 
-But right now, the website — which is your storefront — looks like an unfinished WordPress install with fake people, fake testimonials, and services you don't even offer. No amount of marketing spend can overcome that first impression.
+The old website problem was credibility. The current site fixes the biggest messaging issue by focusing on San India's real services, but the next conversion step is proof: real clients, real certifications, real security practices, and real case studies.
 
 **Priority order:**
-1. Fix the website (4 weeks, $0 if you do it yourself)
-2. Build trust signals (certifications, testimonials, security page)
+1. Keep the custom site aligned with the actual San India offer
+2. Build trust signals (certifications, testimonials, security details, case studies)
 3. Start LinkedIn organic + outbound outreach
 4. Only then consider paid ads
 

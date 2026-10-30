@@ -2,13 +2,16 @@
 
 ## What It Is
 
-San India is an overnight bookkeeping and back-office outsourcing company based in Ujjain, India, targeting U.S. businesses. The core value prop is the time zone arbitrage — clients send work at 5 PM US time, get it back by 9 AM.
+San India is an overnight bookkeeping and back-office outsourcing company based in Ujjain, India, targeting U.S. businesses. The core value proposition is time zone arbitrage: clients send work around 5 PM U.S. time and receive completed bookkeeping or back-office tasks by 9 AM the next U.S. morning.
 
-## Current State
+## Current Website
 
-- **Website:** https://san-india.com — WordPress site using the Onum theme
-- **Problem:** ~80% of the site is unmodified theme template content (fake team, fake testimonials, SEO/PPC service pages that don't match the actual business). Only the homepage has real content.
-- **Key file:** `docs/san-india-business-structure.md` contains the full business audit, competitive analysis, marketing plan, and phased to-do list.
+- **Live business:** https://san-india.com
+- **Local site:** `index.html`
+- **Current implementation:** Custom high-performance, single-page website built with HTML5, vanilla CSS, vanilla JavaScript, Vite, and Lottie assets.
+- **Source of truth:** `docs/san-india-business-structure.md`
+
+The current custom site replaces the old WordPress/Onum theme direction. The old WordPress audit remains useful as historical context, but the site should now be treated as a focused SPA for San India's actual bookkeeping and back-office business.
 
 ## Actual Services
 
@@ -18,18 +21,56 @@ San India is an overnight bookkeeping and back-office outsourcing company based 
 4. Financial Reporting & Forecasting
 5. Customer Support & Data Entry
 
+## Target Customers
+
+- U.S. small businesses that need bookkeeping/admin support without hiring a full-time finance employee.
+- U.S. CPA firms that need white-label bookkeeping and back-office capacity.
+- E-commerce, services, healthcare, hospitality, real estate, construction, and startup teams with recurring operational volume.
+
 ## Key People
 
-- **Sanjay Sharma** — Owner (sanjay@san-india.com)
-- **Aijaz** — Secondary contact (aijaz@san-india.com)
+- **Sanjay Sharma** - Owner / primary contact (`sanjay@san-india.com`)
+- **Aijaz** - Delivery operations / secondary contact (`aijaz@san-india.com`)
+
+## Website Sections
+
+The one-page site currently includes:
+
+- Hero / overnight value proposition
+- About and leadership
+- Trust signals
+- Services
+- Industries served
+- CPA firm partner positioning
+- Security and confidentiality
+- Four-step overnight delivery process
+- Transaction-volume service tiers
+- ROI / cost comparison content
+- FAQ
+- Contact and scheduling CTA
 
 ## Stack
 
-- HTML5, Vanilla CSS, Vanilla JavaScript
-- Custom high-performance, single-page application (`index.html`)
+- HTML5
+- Vanilla CSS
+- Vanilla JavaScript
+- Vite
+- DotLottie / Lottie animation assets
+
+## Development Commands
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
 
 ## What Claude Should Know
 
-- The business structure MD file is the source of truth for strategy and structure.
-- The website is located in `index.html` and should be edited directly for any layout or content changes.
-- When asked about the business, reference `docs/san-india-business-structure.md` rather than making assumptions.
+- When asked about the business, reference `docs/san-india-business-structure.md` before making assumptions.
+- Website changes should usually be made directly in `index.html`.
+- Keep the business positioned as overnight bookkeeping and back-office outsourcing, not SEO/PPC/content marketing.
+- Do not add fake team members, fake testimonials, fake client logos, placeholder portfolio content, or generic agency copy.
+- Security, confidentiality, U.S. buyer trust, and process clarity matter more than decorative marketing copy.
+- The old WordPress Onum theme content was the problem; avoid reintroducing its digital marketing agency positioning.
